@@ -68,7 +68,7 @@ export default function App() {
 
   return (
     <div className={`w-full min-h-screen flex justify-center transition-colors duration-300 ${isDarkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
-      <div className={`w-full max-w-md min-h-screen relative shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}>
+      <div className={`w-full max-w-md md:max-w-3xl lg:max-w-5xl xl:max-w-6xl min-h-screen relative shadow-2xl overflow-hidden flex flex-col transition-colors duration-300 ${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}>
         <AnimatePresence mode="wait">
           {currentView === 'home' && (
             <motion.div 
@@ -198,7 +198,7 @@ function SettingsScreen({ isDarkMode, setIsDarkMode, onBack, fontSize, setFontSi
         <h1 className="text-xl font-bold">الإعدادات</h1>
       </header>
 
-      <div className="p-4 flex flex-col gap-6">
+      <div className="p-4 flex flex-col gap-6 max-w-3xl mx-auto w-full">
         {/* Appearance Section */}
         <section>
           <div className="flex items-center gap-2 mb-4 px-2">
@@ -713,7 +713,7 @@ function HomeScreen({ onSelectProvider, onLoginClick, onSettingsClick, isDarkMod
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="grid grid-cols-3 sm:grid-cols-4 gap-4"
+              className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4"
             >
               {sortedCategories.map((cat, i) => (
                 <motion.div 
@@ -739,7 +739,7 @@ function HomeScreen({ onSelectProvider, onLoginClick, onSettingsClick, isDarkMod
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="flex flex-col gap-4"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
             >
               {filteredProviders.length > 0 ? (
                 filteredProviders.map((provider, i) => (
@@ -959,24 +959,26 @@ function ProviderProfile({ provider, onBack, isDarkMode, onSelectProvider }: { p
         </div>
       </div>
 
-      {/* Actions */}
-      <div className={`flex gap-3 px-4 py-6 shadow-sm mb-2 rounded-b-3xl transition-colors ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
-        <motion.button 
-          whileTap={{ scale: 0.95 }}
-          onClick={() => window.open(`tel:${provider.phone || '01012345678'}`)}
-          className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-900/20"
-        >
-          <Phone size={20} />
-          اتصال
-        </motion.button>
-        <motion.button 
-          whileTap={{ scale: 0.95 }}
-          className={`flex-1 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors ${isDarkMode ? 'bg-gray-700 text-blue-400' : 'bg-blue-50 text-blue-700'}`}
-        >
-          <MessageSquare size={20} />
-          مراسلة
-        </motion.button>
-      </div>
+      {/* Content wrapper for desktop */}
+      <div className="max-w-3xl mx-auto w-full">
+        {/* Actions */}
+        <div className={`flex gap-3 px-4 py-6 shadow-sm mb-2 rounded-b-3xl transition-colors ${isDarkMode ? 'bg-gray-800' : 'bg-white'}`}>
+          <motion.button 
+            whileTap={{ scale: 0.95 }}
+            onClick={() => window.open(`tel:${provider.phone || '01012345678'}`)}
+            className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-900/20"
+          >
+            <Phone size={20} />
+            اتصال
+          </motion.button>
+          <motion.button 
+            whileTap={{ scale: 0.95 }}
+            className={`flex-1 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors ${isDarkMode ? 'bg-gray-700 text-blue-400' : 'bg-blue-50 text-blue-700'}`}
+          >
+            <MessageSquare size={20} />
+            مراسلة
+          </motion.button>
+        </div>
 
       {/* Contact Info Section */}
       <div className="px-4 py-4">
@@ -1099,6 +1101,8 @@ function ProviderProfile({ provider, onBack, isDarkMode, onSelectProvider }: { p
           </p>
         </div>
       </div>
+      
+      </div> {/* End of max-w-3xl wrapper */}
     </div>
   );
 }
@@ -1111,7 +1115,7 @@ function BottomNav({ currentView, setCurrentView, isDarkMode }: { currentView: s
   ];
 
   return (
-    <div className={`fixed bottom-0 left-0 right-0 border-t px-8 py-3 pb-safe flex justify-between items-center z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] rounded-t-3xl max-w-md mx-auto transition-colors duration-300 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
+    <div className={`fixed bottom-0 left-0 right-0 border-t px-8 py-3 pb-safe flex justify-around items-center z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] rounded-t-3xl max-w-md md:max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto transition-colors duration-300 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'}`}>
       {navItems.map((item) => {
         const isActive = currentView === item.id || (currentView === 'providerDetails' && item.id === 'home');
         return (
@@ -1437,8 +1441,10 @@ function UserProfile({ isDarkMode, onSelectProvider }: { isDarkMode: boolean; on
         )}
       </AnimatePresence>
 
-      {/* User Info */}
-      <div className="px-6 mb-6">
+      {/* Content wrapper for desktop */}
+      <div className="max-w-3xl mx-auto w-full">
+        {/* User Info */}
+        <div className="px-6 mb-6">
         {isEditing ? (
           <div className="flex flex-col gap-2 mb-4">
             <input 
@@ -1640,6 +1646,8 @@ function UserProfile({ isDarkMode, onSelectProvider }: { isDarkMode: boolean; on
           ))}
         </div>
       </div>
+      
+      </div> {/* End of max-w-3xl wrapper */}
     </div>
   );
 }
@@ -1653,7 +1661,7 @@ function OffersScreen({ onSelectProvider, isDarkMode }: { onSelectProvider: (p: 
         <h1 className={`text-xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>تفضيلات والعروض</h1>
       </header>
       
-      <div className="p-4 flex flex-col gap-6">
+      <div className="p-4 flex flex-col gap-6 max-w-5xl mx-auto w-full">
         {/* Favorites Section */}
         {favoriteProviders.length > 0 && (
           <section>
@@ -1661,7 +1669,7 @@ function OffersScreen({ onSelectProvider, isDarkMode }: { onSelectProvider: (p: 
               <h3 className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>المفضلة</h3>
               <span className="text-blue-500 text-xs font-bold">{favoriteProviders.length} مقدم خدمة</span>
             </div>
-            <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {favoriteProviders.map((provider, i) => (
                 <ProviderCard 
                   key={provider.id} 
@@ -1680,7 +1688,7 @@ function OffersScreen({ onSelectProvider, isDarkMode }: { onSelectProvider: (p: 
           <div className="flex items-center justify-between mb-4 px-2">
             <h3 className={`font-bold text-lg ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>العروض والخصومات</h3>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {offers.map((offer, i) => (
               <motion.div 
                 key={offer.id}
@@ -1734,7 +1742,7 @@ function LoginScreen({ onBack, isDarkMode }: { onBack: () => void; isDarkMode: b
         </motion.button>
       </header>
 
-      <div className="flex-1 px-6 py-8 flex flex-col">
+      <div className="flex-1 px-6 py-8 flex flex-col max-w-md mx-auto w-full">
         <div className="mb-10 text-center">
           <div className={`w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors ${isDarkMode ? 'bg-blue-900/30' : 'bg-blue-100'}`}>
             <User size={40} className="text-blue-500" />
