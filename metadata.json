@@ -1,0 +1,5 @@
+{
+  "name": "دليلك",
+  "description": "دليلك للوصول لجميع الخدمات والأنشطة",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}
